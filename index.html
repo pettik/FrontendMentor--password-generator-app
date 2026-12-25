@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create a random password with the length and characters you choose. Generated entirely in your browser.">
+  <meta name="theme-color" content="#18171f">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <link rel="preload" href="./assets/fonts/static/JetBrainsMono-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./script.js"></script>
+  <title>Frontend Mentor | Password generator app</title>
+</head>
+<body>
+
+  <main class="generator" aria-labelledby="page-title">
+    <h1 id="page-title">Password Generator</h1>
+
+    <div class="password-panel">
+      <label class="sr-only" for="password">Generated password</label>
+      <input class="password" id="password" type="text" placeholder="P4$5W0rD!" readonly spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="copy-status">
+      <div class="copy-controls">
+        <span class="copy-feedback" id="copy-feedback" aria-hidden="true"></span>
+        <button class="copy-button" id="copy-button" type="button" aria-label="Copy password to clipboard" disabled>
+          <span class="copy-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <form class="settings" id="generator-form" novalidate>
+      <div class="length-heading">
+        <label for="length">Character Length</label>
+        <output id="length-value" for="length">10</output>
+      </div>
+      <input class="length-slider" id="length" name="length" type="range" min="0" max="20" value="10" aria-describedby="form-error">
+
+      <fieldset class="character-options">
+        <legend class="sr-only">Characters to include</legend>
+        <label class="checkbox-option">
+          <input type="checkbox" name="characters" value="uppercase" checked>
+          <span>Include Uppercase Letters</span>
+        </label>
+        <label class="checkbox-option">
+          <input type="checkbox" name="characters" value="lowercase" checked>
+          <span>Include Lowercase Letters</span>
+        </label>
+        <label class="checkbox-option">
+          <input type="checkbox" name="characters" value="numbers" checked>
+          <span>Include Numbers</span>
+        </label>
+        <label class="checkbox-option">
+          <input type="checkbox" name="characters" value="symbols">
+          <span>Include Symbols</span>
+        </label>
+      </fieldset>
+
+      <div class="strength" id="strength" data-level="0" role="status" aria-live="polite" aria-atomic="true" aria-label="Password strength: no password generated">
+        <span class="strength-heading">Strength</span>
+        <div class="strength-result">
+          <span class="strength-label" id="strength-label"></span>
+          <span class="strength-bars" aria-hidden="true">
+            <span class="strength-bar"></span>
+            <span class="strength-bar"></span>
+            <span class="strength-bar"></span>
+            <span class="strength-bar"></span>
+          </span>
+        </div>
+      </div>
+
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <button class="generate-button" type="submit">
+        Generate
+        <span class="arrow-icon" aria-hidden="true"></span>
+      </button>
+    </form>
+
+    <p class="sr-only" id="copy-status" role="status" aria-live="polite" aria-atomic="true"></p>
+    <noscript><p class="noscript-message">Please enable JavaScript to generate passwords. Your passwords stay in your browser.</p></noscript>
+  </main>
+</body>
+</html>
