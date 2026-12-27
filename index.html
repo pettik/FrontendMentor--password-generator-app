@@ -26,6 +26,7 @@
         </button>
       </div>
     </div>
+    <p class="copy-error" id="copy-error" aria-hidden="true" hidden></p>
 
     <form class="settings" id="generator-form" novalidate>
       <div class="length-heading">
@@ -34,7 +35,7 @@
       </div>
       <input class="length-slider" id="length" name="length" type="range" min="0" max="20" value="10" aria-describedby="form-error">
 
-      <fieldset class="character-options">
+      <fieldset class="character-options" aria-describedby="form-error">
         <legend class="sr-only">Characters to include</legend>
         <label class="checkbox-option">
           <input type="checkbox" name="characters" value="uppercase" checked>

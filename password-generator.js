@@ -36,6 +36,10 @@ export function generatePassword(length, selectedTypes) {
     throw new RangeError(`Use at least ${types.length} characters for your selected types.`);
   }
 
+  if (!globalThis.crypto?.getRandomValues) {
+    throw new Error("Secure random generation is unavailable in this browser.");
+  }
+
   const sets = types.map((type) => CHARACTER_SETS[type]);
   const pool = sets.join("");
   let characters;

@@ -121,6 +121,13 @@ h1 {
   display: none;
 }
 
+.copy-error {
+  margin: -8px 0 16px;
+  color: var(--orange);
+  font-size: 14px;
+  line-height: 22px;
+}
+
 .copy-button {
   display: grid;
   width: 44px;
@@ -442,6 +449,11 @@ h1 {
 @media (max-width: 359px) {
   .strength {
     padding-inline: 12px;
+    flex-wrap: wrap;
+  }
+
+  .strength-heading {
+    font-size: 14px;
   }
 
   .strength-result {

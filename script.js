@@ -7,15 +7,19 @@ const passwordInput = document.querySelector("#password");
 const copyButton = document.querySelector("#copy-button");
 const copyFeedback = document.querySelector("#copy-feedback");
 const copyStatus = document.querySelector("#copy-status");
+const copyError = document.querySelector("#copy-error");
 const strength = document.querySelector("#strength");
 const strengthLabel = document.querySelector("#strength-label");
 const formError = document.querySelector("#form-error");
 let copyFeedbackTimeout;
+let copyRequest = 0;
 
 function resetCopyFeedback() {
   clearTimeout(copyFeedbackTimeout);
   copyFeedback.textContent = "";
   copyStatus.textContent = "";
+  copyError.hidden = true;
+  copyError.textContent = "";
 }
 
 function clearError() {
@@ -65,6 +69,7 @@ form.addEventListener("submit", (event) => {
   }
 
   passwordInput.value = password;
+  copyRequest += 1;
   copyButton.disabled = false;
   resetCopyFeedback();
 
@@ -78,6 +83,7 @@ form.addEventListener("submit", (event) => {
 copyButton.addEventListener("click", async () => {
   const password = passwordInput.value;
   if (!password) return;
+  const request = ++copyRequest;
 
   resetCopyFeedback();
   copyButton.disabled = true;
@@ -86,17 +92,20 @@ copyButton.addEventListener("click", async () => {
     if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
     await navigator.clipboard.writeText(password);
 
-    if (passwordInput.value !== password) return;
+    if (request !== copyRequest) return;
     copyFeedback.textContent = "Copied";
     copyStatus.textContent = "Password copied to clipboard.";
     copyFeedbackTimeout = setTimeout(resetCopyFeedback, 2000);
   } catch {
+    if (request !== copyRequest) return;
     // Keep the password selectable when clipboard permissions are unavailable.
     passwordInput.focus();
     passwordInput.select();
+    copyError.textContent = "Password selected. Use your device's Copy command.";
+    copyError.hidden = false;
     copyStatus.textContent = "Automatic copying is unavailable. Your password is selected; use your device's Copy command.";
   } finally {
-    copyButton.disabled = !passwordInput.value;
+    if (request === copyRequest) copyButton.disabled = !passwordInput.value;
   }
 });
 
